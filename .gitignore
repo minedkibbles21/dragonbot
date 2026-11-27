@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Live bot configurations (copy *.example.yml -> *.yml and fill in credentials)
+config.yml
+addons/tickets/config.yml
+
+# Runtime data, databases, certs, transcripts, logs
+addons/tickets/certs/
+addons/tickets/data/
+addons/tickets/transcripts/
+*.sqlite
+*.sqlite3
+*.db
+logs.txt
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

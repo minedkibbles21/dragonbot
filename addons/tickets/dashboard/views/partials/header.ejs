@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= botName %> — Dashboard</title>
+  <style>
+    :root { --bg: #0f1117; --card: #181b24; --border: #262a36; --text: #e5e7eb; --muted: #9ca3af; --accent: #5865f2; --green: #2ecc71; --amber: #f39c12; --red: #e74c3c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .user-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .user-pill img { width: 28px; height: 28px; border-radius: 50%; }
+    .container { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .stat-label { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .stat-val { font-size: 28px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: capitalize; }
+    .badge-open { background: rgba(46,204,113,.15); color: var(--green); }
+    .badge-closed { background: rgba(243,156,18,.15); color: var(--amber); }
+    .badge-deleted { background: rgba(231,76,60,.15); color: var(--red); }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-secondary { background: #262a36; color: var(--text); }
+    .btn-danger { background: var(--red); }
+    input, select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">🎫 <%= botName %></a>
+    <div class="nav-links">
+      <a href="/">Overview</a>
+      <a href="/tickets">Tickets</a>
+      <% if (user && user.isStaff) { %>
+        <a href="/blacklist">Blacklist</a>
+      <% } %>
+      <% if (user) { %>
+        <div class="user-pill">
+          <img src="<%= user.avatar %>" alt="">
+          <span><%= user.name %></span>
+        </div>
+        <a href="/logout">Logout</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">

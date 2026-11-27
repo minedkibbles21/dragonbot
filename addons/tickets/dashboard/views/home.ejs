@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<h2 style="margin-top: 0;">Dashboard Overview</h2>
+
+<div class="grid">
+  <div class="card">
+    <div class="stat-label">Total Tickets</div>
+    <div class="stat-val"><%= stats.total %></div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Open</div>
+    <div class="stat-val" style="color: var(--green);"><%= stats.open %></div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Closed</div>
+    <div class="stat-val" style="color: var(--amber);"><%= stats.closed %></div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Deleted / Archived</div>
+    <div class="stat-val" style="color: var(--red);"><%= stats.deleted %></div>
+  </div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+  <h3 style="margin: 0;">Recent Tickets</h3>
+  <a href="/tickets" class="btn btn-secondary">View All</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Category</th>
+      <th>User</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (recentTickets.length === 0) { %>
+      <tr><td colspan="6" style="color: var(--muted);">No tickets found.</td></tr>
+    <% } %>
+    <% for (const t of recentTickets) { %>
+      <tr>
+        <td>#<%= formatTicketNumber(t.ticketId) %></td>
+        <td><%= t.categoryName %></td>
+        <td><%= t.userTag || t.userId %></td>
+        <td><%= t.priority %></td>
+        <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
+        <td>
+          <a href="/tickets/<%= t.id %>" class="btn btn-secondary">Details</a>
+          <% if (t.transcriptHtml) { %>
+            <a href="/transcript/<%= t.id %>" target="_blank" class="btn">Transcript</a>
+          <% } %>
+        </td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>

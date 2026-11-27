@@ -1,0 +1,208 @@
+# ===========================================================================
+# Dragon Bot - Tickets Addon Configuration
+# Runs inside Dragon Bot (uses Dragon Bot's BotToken and GuildID automatically)
+# ===========================================================================
+
+# Optional: Leave as "GUILD_ID" to automatically inherit GuildID from Dragon Bot's root config.yml
+GuildID: "GUILD_ID"
+
+BotName: "Dragon Bot Tickets"
+EmbedColor: "#5865F2"
+SuccessColor: "#2ECC71"
+ErrorColor: "#E74C3C"
+WarningColor: "#F39C12"
+Timezone: "UTC"
+LogCommands: false
+
+# ===========================================================================
+# DATABASE CONFIGURATION
+# Supported types: sqlite, mongodb, postgres, mysql, mariadb
+# ===========================================================================
+Database:
+  Type: "postgres" # Configured for Aiven PostgreSQL (other options: sqlite, mongodb, mysql, mariadb)
+  SQLitePath: "./data/ticketbot.sqlite"
+  ConnectionURI: "postgres://USER:PASSWORD@HOST:PORT/defaultdb?sslmode=require"
+  Host: "localhost" # Unused when ConnectionURI is set
+  Port: 5432
+  Name: "defaultdb"
+  User: "avnadmin"
+  Password: ""
+  SSL: true
+  SSLCACertPath: "./certs/aiven-ca.pem"
+
+# ===========================================================================
+# TICKET WEB DASHBOARD CONFIGURATION
+# Runs alongside Dragon Bot's main dashboard (default port 3001 vs 3000)
+# ===========================================================================
+Dashboard:
+  Enabled: true
+  Port: 3001
+  BaseURL: "http://localhost:3001"
+  ClientID: "YOUR_DISCORD_CLIENT_ID"
+  ClientSecret: "REPLACE ME WITH CLIENT SECRET"
+  CallbackURL: "http://localhost:3001/auth/discord/callback"
+  SessionSecret: "change-this-to-a-long-random-secret"
+  AdminRoles: ["ROLE_ID"] # Staff roles allowed to view all tickets & manage blacklist on dashboard
+
+# ===========================================================================
+# CORE TICKET SETTINGS
+# ===========================================================================
+TicketSettings:
+  LogsChannelID: "1575834204330004550"
+  TranscriptChannelID: "1575834267781431447"
+  MaxTicketsPerUser: 2
+  SelectMenu: false # false = buttons on panel, true = dropdown select menu
+  DeleteTimeSeconds: 5
+  RestrictCloseToStaff: false
+  CloseReasonModal: true
+  SaveTranscriptsToDisk: true
+  ChannelTopic: "Creator: {username} | Category: {category} | Priority: {priority}"
+
+StaffRoles: ["1575834343983812629"] # Global fallback support roles (merged with category SupportRoles)
+
+Claiming:
+  Enabled: true
+  HideFromOtherStaff: false
+  MaxClaimsPerStaff: 0 # 0 = unlimited
+
+Priority:
+  Enabled: true
+  DefaultPriority: "Low"
+  Levels:
+    Low:
+      Emoji: "🟢"
+      Color: "#2ECC71"
+      MoveTop: false
+      TagRoles: []
+    Medium:
+      Emoji: "🟡"
+      Color: "#F1C40F"
+      MoveTop: false
+      TagRoles: []
+    High:
+      Emoji: "🟠"
+      Color: "#E67E22"
+      MoveTop: true
+      TagRoles: []
+    Urgent:
+      Emoji: "🔴"
+      Color: "#E74C3C"
+      MoveTop: true
+      TagRoles: ["ROLE_ID"]
+
+# ===========================================================================
+# TICKET PANELS & CATEGORIES
+# ===========================================================================
+Panels:
+  main:
+    Title: "Support Center"
+    Description:
+      - "Need help? Select the category below that best matches your request."
+      - ""
+      - "🛠️ **General Support** — Questions & server help"
+      - "💳 **Billing / Store** — Purchases & payment issues"
+      - "🚨 **Report User / Bug** — Report rule-breakers or issues"
+    Footer: "Dragon Bot Tickets • Click below to open a ticket"
+    Color: "#5865F2"
+    Thumbnail: ""
+    Categories: ["support", "billing", "report"]
+
+Categories:
+  support:
+    Name: "General Support"
+    Description: "Get help from our support team"
+    Emoji: "🛠️"
+    ButtonStyle: "Primary"
+    ChannelPrefix: "support"
+    CategoryChannelID: "CATEGORY_CHANNEL_ID"
+    ClosedCategoryChannelID: ""
+    SupportRoles: ["ROLE_ID"]
+    MentionSupportRoles: false
+    WelcomeTitle: "General Support Ticket"
+    WelcomeMessage:
+      - "Welcome {user}! A staff member will be with you shortly."
+      - "Please describe any extra details while you wait."
+    Questions:
+      - Id: "subject"
+        Label: "What do you need help with?"
+        Placeholder: "Brief summary of your issue..."
+        Style: "Short"
+        Required: true
+        MaxLength: 100
+      - Id: "details"
+        Label: "Additional Details"
+        Placeholder: "Explain your issue in detail..."
+        Style: "Paragraph"
+        Required: true
+        MaxLength: 1000
+
+  billing:
+    Name: "Billing & Store"
+    Description: "Help with orders, payments, or ranks"
+    Emoji: "💳"
+    ButtonStyle: "Success"
+    ChannelPrefix: "billing"
+    CategoryChannelID: "CATEGORY_CHANNEL_ID"
+    ClosedCategoryChannelID: ""
+    SupportRoles: ["ROLE_ID"]
+    MentionSupportRoles: true
+    WelcomeTitle: "Billing Support Ticket"
+    WelcomeMessage:
+      - "Welcome {user}! Our billing team has been notified."
+    Questions:
+      - Id: "transaction_id"
+        Label: "Order / Transaction ID (if applicable)"
+        Placeholder: "e.g. ORD-12345"
+        Style: "Short"
+        Required: false
+        MaxLength: 100
+      - Id: "issue"
+        Label: "How can we help?"
+        Placeholder: "Describe your billing question..."
+        Style: "Paragraph"
+        Required: true
+        MaxLength: 1000
+
+  report:
+    Name: "Report"
+    Description: "Report a user or technical bug"
+    Emoji: "🚨"
+    ButtonStyle: "Danger"
+    ChannelPrefix: "report"
+    CategoryChannelID: "CATEGORY_CHANNEL_ID"
+    ClosedCategoryChannelID: ""
+    SupportRoles: ["ROLE_ID"]
+    MentionSupportRoles: true
+    WelcomeTitle: "Report Ticket"
+    WelcomeMessage:
+      - "Welcome {user}. Please attach screenshots or evidence if available."
+    Questions:
+      - Id: "target"
+        Label: "Who or what are you reporting?"
+        Placeholder: "Username / ID or feature name"
+        Style: "Short"
+        Required: true
+        MaxLength: 100
+      - Id: "evidence"
+        Label: "What happened?"
+        Placeholder: "Include timestamps, details, or links..."
+        Style: "Paragraph"
+        Required: true
+        MaxLength: 1000
+
+# ===========================================================================
+# PREDEFINED SUPPORT TAGS (/tag)
+# ===========================================================================
+Tags:
+  wait:
+    Title: "Please Wait"
+    Description: "Our support team is currently reviewing your ticket. Thank you for your patience!"
+    Color: "#5865F2"
+  resolved:
+    Title: "Issue Resolved"
+    Description: "Glad we could help! If you have no further questions, feel free to close this ticket."
+    Color: "#2ECC71"
+  moreinfo:
+    Title: "More Information Needed"
+    Description: "Could you please provide screenshots, error messages, or your username so we can investigate further?"
+    Color: "#F39C12"

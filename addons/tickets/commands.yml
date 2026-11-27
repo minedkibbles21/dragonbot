@@ -1,0 +1,53 @@
+# ===========================================================================
+# Dragon Bot - Tickets Addon Commands Configuration
+# ===========================================================================
+
+General:
+  TicketStats:
+    Enabled: true
+    Description: "View server ticket statistics"
+
+Ticket:
+  Panel:
+    Enabled: true
+    Description: "Send a ticket creation panel to a channel"
+  Add:
+    Enabled: true
+    Description: "Add a user to the current ticket"
+    AllowEveryoneToUse: false
+  Remove:
+    Enabled: true
+    Description: "Remove a user from the current ticket"
+    AllowEveryoneToUse: false
+  Close:
+    Enabled: true
+    Description: "Close the current ticket"
+  Delete:
+    Enabled: true
+    Description: "Permanently delete the current ticket and save transcript"
+  Claim:
+    Enabled: true
+    Description: "Claim or unclaim the current ticket"
+  Priority:
+    Enabled: true
+    Description: "Set the priority of the current ticket"
+  Rename:
+    Enabled: true
+    Description: "Rename the current ticket channel"
+  Pin:
+    Enabled: true
+    Description: "Pin or unpin the current ticket"
+  ChangeCategory:
+    Enabled: true
+    Description: "Move the current ticket to another category"
+  Tag:
+    Enabled: true
+    Description: "Send a predefined support tag embed"
+  Transcript:
+    Enabled: true
+    Description: "Generate and send an HTML transcript of the current ticket"
+
+Utility:
+  Blacklist:
+    Enabled: true
+    Description: "Manage users or roles blacklisted from opening tickets"
