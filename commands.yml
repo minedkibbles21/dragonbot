@@ -23,7 +23,7 @@ rizz: true
 pickupline: true
 image: true
 wordle: true
-music: true
+music: false
 ascii: true
 quote: true
 roast: true

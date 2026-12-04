@@ -1,6 +1,3 @@
-if (process.platform !== "win32") {
-  require("child_process").exec("npm install");
-}
 const colors = require("ansi-colors");
 console.log("" + colors.yellow("[Initializing...]"));
 const fs = require("fs");
@@ -105,6 +102,16 @@ require("./utils.js");
 require("./events/antiNuke")(client);
 const filePath = "./logs.txt";
 const maxLength = 300;
+function replacePlaceholders(_0x58a4e9, _0x3276a4 = {}) {
+  if (!_0x58a4e9) {
+    return "​";
+  }
+  return Object.keys(_0x3276a4).reduce((_0x326c6c, _0x16211a) => {
+    const _0x1b6edb = new RegExp("{" + _0x16211a + "}", "gi");
+    return _0x326c6c.replace(_0x1b6edb, _0x3276a4[_0x16211a] || "");
+  }, _0x58a4e9);
+}
+if (config.MusicCommand && config.MusicCommand.Enabled) {
 const {
   Player
 } = require("discord-player");
@@ -125,15 +132,6 @@ async function registerExtractors() {
   await player.extractors.loadDefault(_0x37d72a => !["YouTubeExtractor"].includes(_0x37d72a));
 }
 registerExtractors();
-function replacePlaceholders(_0x58a4e9, _0x3276a4 = {}) {
-  if (!_0x58a4e9) {
-    return "​";
-  }
-  return Object.keys(_0x3276a4).reduce((_0x326c6c, _0x16211a) => {
-    const _0x1b6edb = new RegExp("{" + _0x16211a + "}", "gi");
-    return _0x326c6c.replace(_0x1b6edb, _0x3276a4[_0x16211a] || "");
-  }, _0x58a4e9);
-}
 player.events.on("playerStart", (_0x17d527, _0x56567c) => {
   try {
     const _0x3c360c = getPlatformName(_0x56567c.extractor);
@@ -479,6 +477,7 @@ player.events.on("playerFinish", (_0x281d48, _0x3bd0cd) => {
     console.error("Error in playerFinish event handler:", _0x2497fb);
   }
 });
+}
 function getPlatformName(_0x35e574) {
   let _0xcb3882 = "Unknown Platform";
   for (const _0x3507b6 of _0x35e574.protocols) {
