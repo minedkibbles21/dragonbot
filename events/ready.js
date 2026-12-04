@@ -23,54 +23,49 @@ async function logStartupMessages(client) {
     const guildDataFilter = { guildID: guild.id };
     const guildData = await GuildData.findOne(guildDataFilter);
     const totalTickets = await Ticket.countDocuments({});
+    let addonTicketCount = totalTickets;
+    try {
+      const ticketsDb = require("../addons/tickets/db");
+      addonTicketCount = await ticketsDb.countTickets({ guildId: guild.id });
+    } catch (_) {}
 
     console.log(
-      colors.cyan(
-        "\n██████╗ ██████╗  █████╗ ██╗  ██╗ ██████╗ \n██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝██╔═══██╗\n██║  ██║██████╔╝███████║█████╔╝ ██║   ██║\n██║  ██║██╔══██╗██╔══██║██╔═██╗ ██║   ██║\n██████╔╝██║  ██║██║  ██║██║  ██╗╚██████╔╝\n╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ "
+      colors.red(
+        "\n██████╗ ██████╗  █████╗  ██████╗  ██████╗ ███╗   ██╗\n██╔══██╗██╔══██╗██╔══██╗██╔════╝ ██╔═══██╗████╗  ██║\n██║  ██║██████╔╝███████║██║  ███╗██║   ██║██╔██╗ ██║\n██║  ██║██╔══██╗██╔══██║██║   ██║██║   ██║██║╚██╗██║\n██████╔╝██║  ██║██║  ██║╚██████╔╝╚██████╔╝██║ ╚████║\n╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝"
       )
     );
-    console.log(colors.white("\n" + colors.bold("Bot") + " v" + packageFile.version));
-    console.log(colors.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"));
+    console.log(colors.red.bold("\nDragon Bot") + colors.white(" v" + packageFile.version));
+    console.log(colors.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"));
     console.log(colors.bold("Quick Links"));
-    console.log(colors.blue("■") + " Support    " + colors.white("discord.drakodevelopment.net"));
-    console.log(colors.green("■") + " Docs       " + colors.white("docs.drakodevelopment.net"));
-    console.log(colors.magenta("■") + " Addons     " + colors.white("discord.drakodevelopment.net") + "\n");
+    console.log(colors.red("■") + " Dashboard  " + colors.white("https://bot.kibbles.dev"));
+    console.log(colors.red("■") + " GitHub     " + colors.white("github.com/minedkibbles21/dragonbot\n"));
     console.log(colors.bold("Statistics"));
     console.log(
       colors.yellow("■") +
         " Starts      " +
-        colors.white(guildData.timesBotStarted.toLocaleString("en-US"))
+        colors.white((guildData?.timesBotStarted || 0).toLocaleString("en-US"))
     );
     console.log(
       colors.yellow("■") +
         " Messages    " +
-        colors.white(guildData.totalMessages.toLocaleString("en-US"))
+        colors.white((guildData?.totalMessages || 0).toLocaleString("en-US"))
     );
     console.log(
       colors.yellow("■") +
         " Suggestions " +
-        colors.white(guildData.totalSuggestions.toLocaleString("en-US"))
+        colors.white((guildData?.totalSuggestions || 0).toLocaleString("en-US"))
     );
-    console.log(colors.yellow("■") + " Tickets     " + colors.white(totalTickets.toLocaleString("en-US")) + "\n");
+    console.log(colors.yellow("■") + " Tickets     " + colors.white(addonTicketCount.toLocaleString("en-US")) + "\n");
 
-    const logMessage = "\n[" + new Date().toLocaleString() + "] [READY] Bot is now online and ready!";
+    const logMessage = "\n[" + new Date().toLocaleString() + "] [READY] Dragon Bot is now online and ready!";
     fs.appendFile("./logs.txt", logMessage, (err) => {
       if (err) {
         console.error("Error writing to file:", err);
       }
     });
 
-    if (guildData.timesBotStarted === 1) {
-      console.log(colors.yellow("First-time Setup"));
-      console.log(colors.gray("■") + " Need help? Create a ticket in our Discord.");
-      console.log(colors.gray("■") + " Read our docs: " + colors.white("docs.drakodevelopment.net"));
-      console.log(
-        colors.red("\nImportant: Leaking or redistributing our products is prohibited.")
-      );
-      console.log(colors.gray("By using this bot, you agree to our terms of service.") + "\n");
-    }
-    console.log(colors.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"));
-    console.log(colors.green.bold("Bot is now online and ready!"));
+    console.log(colors.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"));
+    console.log(colors.green.bold("Dragon Bot is now online and ready!"));
   } catch (error) {
     console.error("An error occurred:", error);
   }
