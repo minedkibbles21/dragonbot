@@ -4,6 +4,7 @@ const fs = require("fs");
 const packageFile = require("./package.json");
 const yaml = require("js-yaml");
 const config = yaml.load(fs.readFileSync("./config.yml", "utf8"));
+const commandsConfig = yaml.load(fs.readFileSync("./commands.yml", "utf8"));
 const lang = yaml.load(fs.readFileSync("././lang.yml", "utf8"));
 if (packageFile.version !== config.Version) {
   console.log("" + colors.red("[ERROR] Version mismatch: package.json version (" + packageFile.version + ") does not match config.yml version (" + config.Version + "). Please update the bot..."));
@@ -111,7 +112,7 @@ function replacePlaceholders(_0x58a4e9, _0x3276a4 = {}) {
     return _0x326c6c.replace(_0x1b6edb, _0x3276a4[_0x16211a] || "");
   }, _0x58a4e9);
 }
-if (config.MusicCommand && config.MusicCommand.Enabled) {
+if (config.MusicCommand && config.MusicCommand.Enabled && commandsConfig && commandsConfig.music !== false) {
 const {
   Player
 } = require("discord-player");
