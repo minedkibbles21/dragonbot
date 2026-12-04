@@ -95,6 +95,14 @@ function isTicketInteraction(interaction) {
   return false;
 }
 
+function sanitizeDbError(err) {
+  const raw = err?.message || String(err || 'database disconnected');
+  return raw
+    .replace(/mongodb(\+srv)?:\/\/[^@\s]+@/gi, 'mongodb$1://***@')
+    .replace(/postgres(ql)?:\/\/[^@\s]+@/gi, 'postgres$1://***@')
+    .slice(0, 300);
+}
+
 module.exports.run = async (client) => {
   let dbReady = false;
   let lastDbError = null;
@@ -116,7 +124,8 @@ module.exports.run = async (client) => {
         } catch (err) {
           dbReady = false;
           lastDbError = err;
-          console.error(colors.red('[TICKETS ADDON] Database connection failed:'), err);
+          const dbType = config.Database?.Type || 'sqlite';
+          console.error(colors.red(`[TICKETS ADDON] Database connection failed (${dbType}):`), err);
           return false;
         } finally {
           connectPromise = null;
@@ -126,16 +135,31 @@ module.exports.run = async (client) => {
     return connectPromise;
   };
 
-  await ensureDbConnected();
+  if (config.Dashboard?.Enabled) {
+    client.once('ready', () => {
+      startDashboard(client);
+    });
+  }
 
   client.on('interactionCreate', async (interaction) => {
     if (!isTicketInteraction(interaction)) return;
 
+    if ((!dbReady || (db.conn && db.conn.readyState !== 1)) && connectPromise) {
+      await Promise.race([
+        connectPromise,
+        new Promise((resolve) => setTimeout(resolve, 1200)),
+      ]);
+    }
+
     if (!dbReady || (db.conn && db.conn.readyState !== 1)) {
-      const reason = lastDbError?.message || 'database disconnected';
-      console.error(colors.red(`[TICKETS ADDON] Ticket interaction "${interaction.customId}" failed: ${reason}`));
+      const dbType = config.Database?.Type || 'sqlite';
+      const reason = lastDbError ? sanitizeDbError(lastDbError) : 'connection still initializing';
+      console.error(colors.red(`[TICKETS ADDON] Ticket interaction "${interaction.customId}" failed (${dbType}): ${reason}`));
       ensureDbConnected().catch(() => {});
-      const errMsg = 'Tickets are temporarily unavailable because the Tickets database is not connected. Please ask an admin to check the bot console.';
+
+      const errMsg = isStaff(interaction.member)
+        ? `Tickets database (${dbType}) is not connected: \`${reason}\``
+        : 'Tickets are temporarily unavailable because the Tickets database is not connected. Please ask an admin to check the bot console.';
       if (!interaction.replied && !interaction.deferred) {
         await interaction.reply({ content: errMsg, ephemeral: true }).catch(() => {});
       }
@@ -155,9 +179,5 @@ module.exports.run = async (client) => {
     }
   });
 
-  if (config.Dashboard?.Enabled) {
-    client.once('ready', () => {
-      startDashboard(client);
-    });
-  }
+  await ensureDbConnected();
 };

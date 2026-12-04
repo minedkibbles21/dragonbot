@@ -78,7 +78,13 @@ class MongoAdapter {
       connectTimeoutMS: 8000,
       socketTimeoutMS: 15000,
     });
-    await this.conn.asPromise();
+    try {
+      await this.conn.asPromise();
+    } catch (err) {
+      await this.conn.close().catch(() => {});
+      this.conn = null;
+      throw err;
+    }
     this.ownsConnection = true;
     this.bindModels(this.conn);
   }
