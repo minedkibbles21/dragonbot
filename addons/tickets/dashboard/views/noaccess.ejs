@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Access Denied — <%= botName %></title>
-  <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0f1117; color: #e5e7eb; display: grid; place-items: center; min-height: 100vh; }
-    .box { background: #181b24; border: 1px solid #262a36; border-radius: 12px; padding: 32px; text-align: center; max-width: 400px; }
-    a { color: #5865f2; text-decoration: none; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access restricted for this <%= botName %> account.">
+  <title>Access denied</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard.css">
 </head>
 <body>
-  <div class="box">
-    <h2>Access Denied</h2>
-    <p>You do not have permission to view this page.</p>
-    <a href="/">Return Home</a> · <a href="/logout">Logout</a>
-  </div>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="noaccess-heading">
+      <h1 id="noaccess-heading">Access denied</h1>
+      <p class="page-subtitle">Your Discord account does not have permission to view this page on <%= botName %>.</p>
+      <div class="auth-panel__actions">
+        <a href="/" class="btn">Return home</a>
+        <a href="/logout" class="btn btn--quiet">Sign out</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

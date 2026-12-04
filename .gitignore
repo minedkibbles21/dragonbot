@@ -21,6 +21,7 @@ addons/tickets/transcripts/
 logs.txt
 *.log
 
-# OS / Editor
+# OS / Editor / Tooling
 .DS_Store
 Thumbs.db
+.hallmark/

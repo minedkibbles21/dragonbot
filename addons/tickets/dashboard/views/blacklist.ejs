@@ -1,49 +1,100 @@
 <%- include('partials/header') %>
 
-<h2 style="margin-top: 0;">Ticket Blacklist</h2>
+<section class="page-head">
+  <div class="page-head__meta">
+    <h1 id="blacklist-heading">Ticket blacklist</h1>
+    <p class="page-subtitle">Restrict specific Discord users or roles from opening new tickets.</p>
+  </div>
+</section>
 
-<div class="card" style="margin-bottom: 24px;">
-  <h3 style="margin-top: 0;">Add User or Role</h3>
-  <form method="POST" action="/blacklist/add" style="display: flex; gap: 10px; flex-wrap: wrap;">
-    <input type="text" name="targetId" placeholder="Discord User or Role ID" required>
-    <select name="targetType">
-      <option value="user">User</option>
-      <option value="role">Role</option>
-    </select>
-    <input type="text" name="reason" placeholder="Reason" style="flex: 1; min-width: 200px;">
-    <button type="submit" class="btn">Add to Blacklist</button>
+<section class="panel" aria-labelledby="add-blacklist-heading">
+  <h2 id="add-blacklist-heading">Add user or role</h2>
+  <form id="blacklist-form" method="POST" action="/blacklist/add" class="filter-form" aria-labelledby="add-blacklist-heading" novalidate>
+    <div class="field">
+      <label for="targetId">Discord ID <span aria-hidden="true">(required)</span></label>
+      <input
+        id="targetId"
+        class="input"
+        type="text"
+        name="targetId"
+        inputmode="numeric"
+        pattern="\d{17,20}"
+        placeholder="1575830716095266826"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        aria-required="true"
+        aria-describedby="targetId-help"
+        required
+      >
+      <p id="targetId-help" class="field-help" aria-live="polite">17 to 20 digit numeric Discord ID.</p>
+    </div>
+
+    <div class="field">
+      <label for="targetType">Type</label>
+      <select id="targetType" class="select" name="targetType">
+        <option value="user">User</option>
+        <option value="role">Role</option>
+      </select>
+      <p class="field-help"></p>
+    </div>
+
+    <div class="field field--grow">
+      <label for="reason">Reason</label>
+      <input
+        id="reason"
+        class="input"
+        type="text"
+        name="reason"
+        placeholder="Repeated spam tickets"
+        maxlength="200"
+      >
+      <p class="field-help"></p>
+    </div>
+
+    <div class="field">
+      <button type="submit" class="btn">Add to blacklist</button>
+      <p class="field-help"></p>
+    </div>
   </form>
-</div>
+</section>
 
-<table>
-  <thead>
-    <tr>
-      <th>Target ID</th>
-      <th>Type</th>
-      <th>Reason</th>
-      <th>Moderator ID</th>
-      <th>Action</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% if (entries.length === 0) { %>
-      <tr><td colspan="5" style="color: var(--muted);">No blacklisted users or roles.</td></tr>
-    <% } %>
-    <% for (const entry of entries) { %>
-      <tr>
-        <td><code><%= entry.targetId %></code></td>
-        <td style="text-transform: capitalize;"><%= entry.targetType %></td>
-        <td><%= entry.reason %></td>
-        <td><code><%= entry.moderatorId %></code></td>
-        <td>
-          <form method="POST" action="/blacklist/remove" style="margin: 0;">
-            <input type="hidden" name="id" value="<%= entry.id %>">
-            <button type="submit" class="btn btn-danger">Remove</button>
-          </form>
-        </td>
-      </tr>
-    <% } %>
-  </tbody>
-</table>
+<% if (entries.length === 0) { %>
+  <div class="panel empty-state">
+    <p class="empty-state__title">No blacklisted users or roles</p>
+    <p class="empty-state__desc">Add a user or role ID above to block them from creating support tickets.</p>
+  </div>
+<% } else { %>
+  <div tabindex="0" role="region" aria-labelledby="blacklist-heading" class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Target ID</th>
+          <th scope="col">Type</th>
+          <th scope="col">Reason</th>
+          <th scope="col">Moderator ID</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const entry of entries) { %>
+          <tr>
+            <th scope="row"><%= entry.targetId %></th>
+            <td data-label="Type"><%= entry.targetType %></td>
+            <td data-label="Reason"><%= entry.reason %></td>
+            <td data-label="Moderator ID" class="num"><%= entry.moderatorId %></td>
+            <td data-label="Action">
+              <form method="POST" action="/blacklist/remove">
+                <input type="hidden" name="id" value="<%= entry.id %>">
+                <button type="submit" class="btn btn--danger btn--sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
 
 <%- include('partials/footer') %>

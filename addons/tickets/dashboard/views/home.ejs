@@ -1,62 +1,79 @@
 <%- include('partials/header') %>
 
-<h2 style="margin-top: 0;">Dashboard Overview</h2>
+<section class="page-head">
+  <div class="page-head__meta">
+    <h1>Overview</h1>
+    <p class="page-subtitle">Current queue totals and recent support conversations.</p>
+  </div>
+  <a href="/tickets" class="btn">Browse tickets</a>
+</section>
 
-<div class="grid">
-  <div class="card">
-    <div class="stat-label">Total Tickets</div>
-    <div class="stat-val"><%= stats.total %></div>
+<dl class="tally" aria-label="Ticket summary">
+  <div class="tally__item">
+    <dt>Total tickets</dt>
+    <dd class="num"><%= stats.total %></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Open</div>
-    <div class="stat-val" style="color: var(--green);"><%= stats.open %></div>
+  <div class="tally__item tally__item--open">
+    <dt>Open</dt>
+    <dd class="num"><%= stats.open %></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Closed</div>
-    <div class="stat-val" style="color: var(--amber);"><%= stats.closed %></div>
+  <div class="tally__item tally__item--closed">
+    <dt>Closed</dt>
+    <dd class="num"><%= stats.closed %></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Deleted / Archived</div>
-    <div class="stat-val" style="color: var(--red);"><%= stats.deleted %></div>
+  <div class="tally__item tally__item--deleted">
+    <dt>Archived</dt>
+    <dd class="num"><%= stats.deleted %></dd>
   </div>
-</div>
+</dl>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-  <h3 style="margin: 0;">Recent Tickets</h3>
-  <a href="/tickets" class="btn btn-secondary">View All</a>
-</div>
+<section aria-labelledby="recent-tickets-heading">
+  <div class="section-head">
+    <h2 id="recent-tickets-heading">Recent tickets</h2>
+    <a href="/tickets" class="btn btn--quiet">View all</a>
+  </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Category</th>
-      <th>User</th>
-      <th>Priority</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% if (recentTickets.length === 0) { %>
-      <tr><td colspan="6" style="color: var(--muted);">No tickets found.</td></tr>
-    <% } %>
-    <% for (const t of recentTickets) { %>
-      <tr>
-        <td>#<%= formatTicketNumber(t.ticketId) %></td>
-        <td><%= t.categoryName %></td>
-        <td><%= t.userTag || t.userId %></td>
-        <td><%= t.priority %></td>
-        <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
-        <td>
-          <a href="/tickets/<%= t.id %>" class="btn btn-secondary">Details</a>
-          <% if (t.transcriptHtml) { %>
-            <a href="/transcript/<%= t.id %>" target="_blank" class="btn">Transcript</a>
+  <% if (recentTickets.length === 0) { %>
+    <div class="panel empty-state">
+      <p class="empty-state__title">No tickets recorded yet</p>
+      <p class="empty-state__desc">Tickets opened in Discord appear here automatically with live status and transcripts.</p>
+      <a href="/tickets" class="btn btn--quiet">Open ticket ledger</a>
+    </div>
+  <% } else { %>
+    <div tabindex="0" role="region" aria-labelledby="recent-tickets-heading" class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Ticket</th>
+            <th scope="col">Category</th>
+            <th scope="col">User</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const t of recentTickets) { %>
+            <tr>
+              <th scope="row">#<%= formatTicketNumber(t.ticketId) %></th>
+              <td data-label="Category"><%= t.categoryName %></td>
+              <td data-label="User"><%= t.userTag || t.userId %></td>
+              <td data-label="Priority"><%= t.priority %></td>
+              <td data-label="Status"><span class="badge badge--<%= t.status %>"><%= t.status %></span></td>
+              <td data-label="Actions">
+                <div class="table-actions">
+                  <a href="/tickets/<%= t.id %>" class="btn btn--quiet btn--sm">Details</a>
+                  <% if (t.transcriptHtml) { %>
+                    <a href="/transcript/<%= t.id %>" target="_blank" rel="noopener noreferrer" class="btn btn--quiet btn--sm">Transcript</a>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
           <% } %>
-        </td>
-      </tr>
-    <% } %>
-  </tbody>
-</table>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
 
 <%- include('partials/footer') %>

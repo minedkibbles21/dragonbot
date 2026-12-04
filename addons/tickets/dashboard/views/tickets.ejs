@@ -1,51 +1,89 @@
 <%- include('partials/header') %>
 
-<h2 style="margin-top: 0;">Tickets</h2>
+<section class="page-head">
+  <div class="page-head__meta">
+    <h1 id="tickets-heading">Tickets</h1>
+    <p class="page-subtitle">Filter active, closed, and archived tickets by ID, requester, or category.</p>
+  </div>
+</section>
 
-<form method="GET" action="/tickets" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
-  <input type="text" name="q" value="<%= search %>" placeholder="Search #ID, user, or category..." style="min-width: 240px;">
-  <select name="status">
-    <option value="all" <%= status === 'all' ? 'selected' : '' %>>All Statuses</option>
-    <option value="open" <%= status === 'open' ? 'selected' : '' %>>Open</option>
-    <option value="closed" <%= status === 'closed' ? 'selected' : '' %>>Closed</option>
-    <option value="deleted" <%= status === 'deleted' ? 'selected' : '' %>>Deleted</option>
-  </select>
-  <button type="submit" class="btn">Filter</button>
-</form>
+<search>
+  <form method="GET" action="/tickets" class="filter-form" aria-label="Filter tickets">
+    <div class="field field--grow">
+      <label for="ticket-search">Search query</label>
+      <input
+        id="ticket-search"
+        class="input"
+        type="search"
+        name="q"
+        value="<%= search %>"
+        placeholder="0042, username, or Billing"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+      >
+    </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Category</th>
-      <th>User</th>
-      <th>Priority</th>
-      <th>Messages</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% if (tickets.length === 0) { %>
-      <tr><td colspan="7" style="color: var(--muted);">No matching tickets.</td></tr>
+    <div class="field">
+      <label for="ticket-status">Status</label>
+      <select id="ticket-status" class="select" name="status">
+        <option value="all" <%= status === 'all' ? 'selected' : '' %>>All statuses</option>
+        <option value="open" <%= status === 'open' ? 'selected' : '' %>>Open</option>
+        <option value="closed" <%= status === 'closed' ? 'selected' : '' %>>Closed</option>
+        <option value="deleted" <%= status === 'deleted' ? 'selected' : '' %>>Deleted</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn">Filter</button>
+    <% if (search || status !== 'all') { %>
+      <a href="/tickets" class="btn btn--quiet">Reset</a>
     <% } %>
-    <% for (const t of tickets) { %>
-      <tr>
-        <td>#<%= formatTicketNumber(t.ticketId) %></td>
-        <td><%= t.categoryName %></td>
-        <td><%= t.userTag || t.userId %></td>
-        <td><%= t.priority %></td>
-        <td><%= t.messageCount || 0 %></td>
-        <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
-        <td>
-          <a href="/tickets/<%= t.id %>" class="btn btn-secondary">Details</a>
-          <% if (t.transcriptHtml) { %>
-            <a href="/transcript/<%= t.id %>" target="_blank" class="btn">Transcript</a>
-          <% } %>
-        </td>
-      </tr>
-    <% } %>
-  </tbody>
-</table>
+  </form>
+</search>
+
+<% if (tickets.length === 0) { %>
+  <div class="panel empty-state">
+    <p class="empty-state__title">No matching tickets</p>
+    <p class="empty-state__desc">Try clearing your search filter or switching to all ticket statuses.</p>
+    <a href="/tickets" class="btn btn--quiet">Show all tickets</a>
+  </div>
+<% } else { %>
+  <div tabindex="0" role="region" aria-labelledby="tickets-heading" class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Ticket</th>
+          <th scope="col">Category</th>
+          <th scope="col">User</th>
+          <th scope="col">Priority</th>
+          <th scope="col">Messages</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const t of tickets) { %>
+          <tr>
+            <th scope="row">#<%= formatTicketNumber(t.ticketId) %></th>
+            <td data-label="Category"><%= t.categoryName %></td>
+            <td data-label="User"><%= t.userTag || t.userId %></td>
+            <td data-label="Priority"><%= t.priority %></td>
+            <td data-label="Messages" class="num"><%= t.messageCount || 0 %></td>
+            <td data-label="Status"><span class="badge badge--<%= t.status %>"><%= t.status %></span></td>
+            <td data-label="Actions">
+              <div class="table-actions">
+                <a href="/tickets/<%= t.id %>" class="btn btn--quiet btn--sm">Details</a>
+                <% if (t.transcriptHtml) { %>
+                  <a href="/transcript/<%= t.id %>" target="_blank" rel="noopener noreferrer" class="btn btn--quiet btn--sm">Transcript</a>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
 
 <%- include('partials/footer') %>

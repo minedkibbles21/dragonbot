@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — <%= botName %></title>
-  <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0f1117; color: #e5e7eb; display: grid; place-items: center; min-height: 100vh; }
-    .box { background: #181b24; border: 1px solid #262a36; border-radius: 12px; padding: 36px; text-align: center; max-width: 380px; width: 90%; }
-    h1 { margin: 0 0 10px; font-size: 22px; }
-    p { color: #9ca3af; font-size: 14px; margin-bottom: 24px; }
-    a { display: inline-block; background: #5865f2; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-  </style>
+  <meta name="description" content="Sign in with Discord to access <%= botName %> tickets and transcripts.">
+  <title>Sign in to <%= botName %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard.css">
 </head>
 <body>
-  <div class="box">
-    <h1>🎫 <%= botName %></h1>
-    <p>Sign in with Discord to view tickets and transcripts.</p>
-    <a href="/auth/discord">Login with Discord</a>
-  </div>
+  <main class="auth-shell">
+    <section class="auth-panel" aria-labelledby="login-heading">
+      <div class="auth-panel__brand">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.2a2.3 2.3 0 0 0 0 4.6v2.2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.2a2.3 2.3 0 0 0 0-4.6V7.5Z"/>
+          <path d="M9.5 9.5v5M14.5 9.5v5" stroke-linecap="round"/>
+        </svg>
+        <h1 id="login-heading"><%= botName %></h1>
+      </div>
+      <p class="page-subtitle">Sign in with Discord to view your tickets, form details, and saved transcripts.</p>
+      <div class="auth-panel__actions">
+        <a href="/auth/discord" class="btn">Sign in with Discord</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

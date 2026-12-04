@@ -1,57 +1,73 @@
 <%- include('partials/header') %>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-  <h2 style="margin: 0;">Ticket #<%= formatTicketNumber(ticket.ticketId) %> — <%= ticket.categoryName %></h2>
-  <a href="/tickets" class="btn btn-secondary">Back to Tickets</a>
-</div>
+<section class="page-head">
+  <div class="page-head__meta">
+    <h1>Ticket #<%= formatTicketNumber(ticket.ticketId) %></h1>
+    <p class="page-subtitle"><%= ticket.categoryName %></p>
+  </div>
+  <a href="/tickets" class="btn btn--quiet">Back to tickets</a>
+</section>
 
-<div class="grid">
-  <div class="card">
-    <div class="stat-label">Status</div>
-    <div><span class="badge badge-<%= ticket.status %>"><%= ticket.status %></span></div>
+<dl class="meta-list" aria-label="Ticket metadata">
+  <div class="meta-list__item">
+    <dt>Status</dt>
+    <dd><span class="badge badge--<%= ticket.status %>"><%= ticket.status %></span></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Opened By</div>
-    <div><%= ticket.userTag || ticket.userId %></div>
+  <div class="meta-list__item">
+    <dt>Opened by</dt>
+    <dd><%= ticket.userTag || ticket.userId %></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Priority</div>
-    <div><%= ticket.priority %></div>
+  <div class="meta-list__item">
+    <dt>Priority</dt>
+    <dd><%= ticket.priority %></dd>
   </div>
-  <div class="card">
-    <div class="stat-label">Claimed By</div>
-    <div><%= ticket.claimedBy || 'Unclaimed' %></div>
+  <div class="meta-list__item">
+    <dt>Claimed by</dt>
+    <dd><%= ticket.claimedBy || 'Unclaimed' %></dd>
   </div>
-</div>
+</dl>
 
 <% if (ticket.questions && ticket.questions.length > 0) { %>
-  <div class="card" style="margin-bottom: 20px;">
-    <h3 style="margin-top: 0;">Form Responses</h3>
-    <% for (const q of ticket.questions) { %>
-      <p style="margin: 8px 0;"><strong><%= q.question %>:</strong> <%= q.answer %></p>
-    <% } %>
-  </div>
+  <section class="panel" aria-labelledby="form-responses-heading">
+    <h2 id="form-responses-heading">Form responses</h2>
+    <dl class="qa-list">
+      <% for (const q of ticket.questions) { %>
+        <div class="qa-list__row">
+          <dt><%= q.question %></dt>
+          <dd><%= q.answer %></dd>
+        </div>
+      <% } %>
+    </dl>
+  </section>
 <% } %>
 
 <% if (ticket.closeReason) { %>
-  <div class="card" style="margin-bottom: 20px;">
-    <h3 style="margin-top: 0;">Closure Details</h3>
-    <p style="margin: 0;"><strong>Reason:</strong> <%= ticket.closeReason %></p>
-  </div>
+  <section class="panel--well" aria-labelledby="closure-heading">
+    <h2 id="closure-heading">Closure reason</h2>
+    <p><%= ticket.closeReason %></p>
+  </section>
 <% } %>
 
-<div class="card">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-    <h3 style="margin: 0;">Transcript</h3>
+<section class="panel" aria-labelledby="transcript-heading">
+  <div class="section-head">
+    <h2 id="transcript-heading">Transcript</h2>
     <% if (ticket.transcriptHtml) { %>
-      <a href="/transcript/<%= ticket.id %>" target="_blank" class="btn">Open Fullscreen</a>
+      <a href="/transcript/<%= ticket.id %>" target="_blank" rel="noopener noreferrer" class="btn">Open fullscreen</a>
     <% } %>
   </div>
+
   <% if (ticket.transcriptHtml) { %>
-    <iframe src="/transcript/<%= ticket.id %>" style="width: 100%; height: 540px; border: 1px solid var(--border); border-radius: 8px; background: #1e1f22;"></iframe>
+    <iframe
+      title="Ticket #<%= formatTicketNumber(ticket.ticketId) %> transcript"
+      src="/transcript/<%= ticket.id %>"
+      class="transcript-frame"
+    ></iframe>
   <% } else { %>
-    <p style="color: var(--muted); margin: 0;">Transcript is generated when the ticket is closed, deleted, or via <code>/transcript</code>.</p>
+    <div class="empty-state">
+      <p class="empty-state__title">No transcript saved yet</p>
+      <p class="empty-state__desc">A full HTML archive is generated automatically when the ticket closes or when staff run the transcript command.</p>
+    </div>
   <% } %>
-</div>
+</section>
 
 <%- include('partials/footer') %>
