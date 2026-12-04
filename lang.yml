@@ -1,5 +1,5 @@
-# ===========================================================================
-# Drako Bot Language Configuration
+﻿# ===========================================================================
+# Dragon Bot Language Configuration
 # If you find any issues, need support, or have a suggestion for the bot, please join our support server and create a ticket, 
 # http://discord.drakodevelopment.net
 # ===========================================================================
@@ -20,7 +20,7 @@ HelpCommand:
     Description:
       - "Please select a category from the dropdown menu to view the available commands."
     Footer:
-      Text: "Drako Bot"
+      Text: "Dragon Bot"
       Icon: ""
     Author:
       Text: "{user}" # User's name, {guild} Guilds name
@@ -88,7 +88,7 @@ Crypto:
       - "> **Wallet:** `{walletAddress}`" 
       - "> **Amount:** {cryptoAmount} ({currencySymbol}{currencyAmount})" # {currencySymbol} = $, £, etc
     Footer:
-      Text: "Drako Development | Crypto Payments"
+      Text: "Dragon Bot | Crypto Payments"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
       Text: ""
@@ -313,7 +313,7 @@ Hangman:
     - Knight
     - Circus
     - Discord 
-    - Drako
+    - Dragon
     - Adventure
     - Balloon
     - Bicycle
@@ -553,7 +553,7 @@ ErrorGeneric: "Sorry, there was an error with the command."
 Giveaways: # Placeholders: {prize} {serverName} {hostedBy} {whitelistRoles} {blacklistRoles} {channel} {winnerCount}
  EntrySuccessMessage: "🎉 You have successfully entered the giveaway hosted by {hostedBy}!"
  LeaveSuccessMessage: "👋 You have successfully left the giveaway."
- EntryErrorMessage: "An error occurred while trying to enter the giveaway. Please contact Drako Development."
+ EntryErrorMessage: "An error occurred while trying to enter the giveaway. Please contact Dragon Bot."
  CheckChance: "{user} you have a {percent}% chance of winning this giveaway. ({entries} entries)"
  GiveawayNotFound: "Giveaway not found or it might have been deleted...."
  GiveawayAlreadyEnded: "Giveaway already ended."
@@ -789,7 +789,7 @@ Reminder:
       Description:
         - "Reminder set for **{user}** in **{time}**."
       Footer:
-        Text: "Drako Development | Reminder System"
+        Text: "Dragon Bot | Reminder System"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Author:
         Text: ""
@@ -1079,7 +1079,7 @@ Profile:
       - "**🎒 Inventory**"
       - "> **📦 Items:** {inventoryItems}"
     Footer:
-      Text: "Drako Bot | Profile Insights"
+      Text: "Dragon Bot | Profile Insights"
       Icon: "{guildIcon}"
     Author:
       Text: "{nickname}'s Profile"
@@ -1099,7 +1099,7 @@ RoleAddLogs:
       - "**🆕 Added Role:** {addedRoleNames}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🛡️ Role Update Action | DrakoBot"
+      Text: "🛡️ Role Update Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1116,7 +1116,7 @@ RoleRemoveLogs:
       - "**❌ Removed Role:** {removedRoleNames}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🛡️ Role Update Action | DrakoBot"
+      Text: "🛡️ Role Update Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1133,7 +1133,7 @@ ChannelCreatedLogs:
       - "**📺 Channel Name:** {channelName}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1150,7 +1150,7 @@ ChannelDeletedLogs:
       - "**📺 Channel Name:** {channelName}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1168,7 +1168,7 @@ UserUpdateLogs:
       - "**🟢 New Nickname:** `{newNickname}`"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1186,7 +1186,7 @@ TimeoutLogs:
       - "**⏰ Duration:** {duration}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1203,7 +1203,7 @@ UntimeLogs:
       - "**🛠️ Moderator:** {moderator}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1221,7 +1221,7 @@ WarnLogs:
       - "**📅 Reason:** {reason}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Action | DrakoBot"
+      Text: "🔒 Moderation Action | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1253,7 +1253,7 @@ GuildUpdateLogs:
       - "**👤 Updated By:** {executor}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1271,7 +1271,7 @@ MessageDeleteLogs:
       - "**📺 Channel:** {channel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1291,7 +1291,7 @@ MessageUpdateLogs:
       - "🟢 **Updated Message:** `{newmessage}`"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1308,7 +1308,7 @@ VoiceChannelStreamStart:
       - "**📺 Channel:** {channel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1325,7 +1325,7 @@ VoiceChannelStreamStop:
       - "**📺 Channel:** {channel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1342,7 +1342,7 @@ VoiceChannelJoin:
       - "**📺 Channel:** {channel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1359,7 +1359,7 @@ VoiceChannelLeave:
       - "**📺 Channel:** {channel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""
@@ -1377,7 +1377,7 @@ VoiceChannelSwitch:
       - "🟢 **New Channel:** {newChannel}"
       - "**📅 Date:** {longtime}, {shorttime}"
     Footer:
-      Text: "🔒 Moderation Log | DrakoBot"
+      Text: "🔒 Moderation Log | DragonBot"
       Icon: ""
     Author:
       Text: ""

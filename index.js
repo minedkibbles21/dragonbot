@@ -1,4 +1,4 @@
-const colors = require("ansi-colors");
+﻿const colors = require("ansi-colors");
 console.log("" + colors.yellow("[Initializing...]"));
 const fs = require("fs");
 const packageFile = require("./package.json");
@@ -24,7 +24,7 @@ fs.appendFile("./logs.txt", logMsg, _0x372bc3 => {
 });
 const version = Number(process.version.split(".")[0].replace("v", ""));
 if (version < 18) {
-  console.log("" + colors.red("[ERROR] Drako Bot requires a NodeJS version of 18 or higher!\nYou can check your NodeJS by running the \"node -v\" command in your terminal."));
+  console.log("" + colors.red("[ERROR] Dragon Bot requires a NodeJS version of 18 or higher!\nYou can check your NodeJS by running the \"node -v\" command in your terminal."));
   console.log("" + colors.blue("\n[INFO] To update Node.js, follow the instructions below for your operating system:"));
   console.log(colors.green("- Windows:") + " Download and run the installer from " + colors.cyan("https://nodejs.org/"));
   console.log(colors.green("- Ubuntu/Debian:") + " Run the following commands in the Terminal:");
@@ -33,7 +33,7 @@ if (version < 18) {
   console.log(colors.green("- CentOS:") + " Run the following commands in the Terminal:");
   console.log("" + colors.cyan("  - sudo yum update"));
   console.log("" + colors.cyan("  - sudo yum install -y nodejs"));
-  let logMsg = "\n\n[" + new Date().toLocaleString() + "] [ERROR] Drako Bot requires a NodeJS version of 18 or higher!";
+  let logMsg = "\n\n[" + new Date().toLocaleString() + "] [ERROR] Dragon Bot requires a NodeJS version of 18 or higher!";
   fs.appendFile("./logs.txt", logMsg, _0x860196 => {
     if (_0x860196) {
       console.log(_0x860196);

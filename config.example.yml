@@ -1,5 +1,5 @@
-# ===========================================================================
-# Drako Bot Configuration
+﻿# ===========================================================================
+# Dragon Bot Configuration
 # If you find any issues, need support, or have a suggestion for the bot, please join our support server and create a ticket, 
 # http://discord.drakodevelopment.net
 
@@ -8,7 +8,7 @@ Version: "1.8.0" # Don't change this!
 BotToken: "REPLACE ME WITH BOT TOKEN" # If you need help getting your BotToken please open a ticket here: http://discord.drakodevelopment.net
 mongoURI: "mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/dragonbot?retryWrites=true&w=majority"
 GuildID: "GUILD_ID" # This is your server's ID, Right click on your server icon and copy ID
-BotName: "Drako Bot"
+BotName: "Dragon Bot"
 LogCommands: false
 Statistics: true # Show statistics in terminal when the bot starts? (This does not affect the stats command or anything else)
 Timezone: "America/New_York" # Use https://gist.github.com/diogocapela/12c6617fc87607d11fd62d2a4f42b02a 
@@ -118,7 +118,7 @@ BanLogs:
         - "**📅 Date:** {longtime}, {shorttime}"
         - " "
         - "🚷 You have been banned from the server."
-      Footer: "🔒 Moderation Action | DrakoBot"
+      Footer: "🔒 Moderation Action | DragonBot"
       Color: "#1769FF"
   LogsChannelID: "CHANNEL_ID"
   Embed:
@@ -130,7 +130,7 @@ BanLogs:
       - "**📅 Date:** {longtime}, {shorttime}"
       - " "
       - "This ban has been completed."
-    Footer: "🔒 Moderation Action | DrakoBot"
+    Footer: "🔒 Moderation Action | DragonBot"
     Color: "#1769FF"
   Thumbnail: true
 
@@ -146,7 +146,7 @@ UnbanLogs:
       - "**📅 Date:** {longtime}, {shorttime}"
       - " "
       - "The user's ban has been lifted, restoring their access to the server."
-    Footer: "🔒 Moderation Action | DrakoBot"
+    Footer: "🔒 Moderation Action | DragonBot"
     Color: "#1769FF"
   Thumbnail: true
 
@@ -161,7 +161,7 @@ KickLogs:
         - "**🛠️ Kicked By:** {moderator}"
         - "**📝 Reason:** {reason}"
         - "**📅 Date:** {longTime}, {shortTime}"
-      Footer: "🔒 Moderation Action | DrakoBot"
+      Footer: "🔒 Moderation Action | DragonBot"
       Color: "#1769FF"
   LogsChannelID: "CHANNEL_ID"
   Embed:
@@ -171,7 +171,7 @@ KickLogs:
       - "**🔧 Moderator:** {moderator}"
       - "**📝 Reason:** {reason}"
       - "**📅 Date:** {longTime}, {shortTime}"
-    Footer: "🔒 Moderation Action | DrakoBot"
+    Footer: "🔒 Moderation Action | DragonBot"
     Color: "#1769FF"
     Thumbnail: true
 
@@ -189,7 +189,7 @@ GiveawayLogs:
         - "**📢 Channel:** {channel}"
         - "**🏆 Winner Count:** `{winnerCount}`"
         - "**⏰  Ends in:** {endsIn}"
-      Footer: "🔒 Giveaway Log | DrakoBot"
+      Footer: "🔒 Giveaway Log | DragonBot"
       Color: "#1769FF"
       ThumbnailUrl: "https://i.imgur.com/ewT6bOT.png"
       Thumbnail: true
@@ -203,7 +203,7 @@ GiveawayLogs:
         - "**📢 Channel:** {channel}"
         - "**🏆 Winner Count:** `{winnerCount}`"
         - "**🏆 Winners:** {winners}"
-      Footer: "🔒 Giveaway Log | DrakoBot"
+      Footer: "🔒 Giveaway Log | DragonBot"
       Color: "#1769FF"
       ThumbnailUrl: "https://i.imgur.com/ewT6bOT.png"
       Thumbnail: true
@@ -217,7 +217,7 @@ GiveawayLogs:
         - "**📢 Channel:** {channel}"
         - "**🏆 Winner Count:** `{winnerCount}`"
         - "**🏆 New Winners:** {winners}"
-      Footer: "🔒 Giveaway Log | DrakoBot"
+      Footer: "🔒 Giveaway Log | DragonBot"
       Color: "#1769FF"
       ThumbnailUrl: "https://i.imgur.com/ewT6bOT.png"
       Thumbnail: true
@@ -275,10 +275,10 @@ WorkingEmbed: # This will be posted in the ticket if it's raised out of hours
       - " "
       - "Our working hours are between {workinghours_start} and {workinghours_end}."
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
-      Text: "Drako Development Support"
+      Text: "Dragon Bot Support"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Color: "#1769FF"
     Image: "https://images-ext-1.discordapp.net/external/OllWGq5ta58LX6KoA8yEVTMrI9L4BJ0iE_T0pE4TZvw/https/i.imgur.com/LbjDuZ8.png?format=webp&quality=lossless&width=1618&height=403"
@@ -304,10 +304,10 @@ TicketPanelSettings:
         value: ""
         inline: true
       Footer:
-        Text: "Drako Development | Ticket System"
+        Text: "Dragon Bot | Ticket System"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Author:
-        Text: "Drako Support Team"
+        Text: "Dragon Support Team"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Color: "#1769FF"
       Image: "https://i.imgur.com/1FGL7XO.png"
@@ -321,7 +321,7 @@ TicketPanelSettings:
         - "> If you need any assistance click the button below!"
         - "> Our staff team will be shortly with you!"
       Footer:
-        Text: "Drako Development | Ticket System"
+        Text: "Dragon Bot | Ticket System"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Author:
         Text: ""
@@ -349,7 +349,7 @@ TicketCreation:
       - "> Please describe your issue and our support team"
       - "> will be in touch shortly." 
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
       Text: ""
@@ -365,7 +365,7 @@ QuestionDesign:
       - "**{question}**"
       - "```{answer}```"
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
       Text: ""
@@ -384,7 +384,7 @@ SmartResponses:
         - "How do I setup Mongo"
         - "How can I configure MongoDB"
         - "How do I go about setting up MongoDB"
-        - "How do I setup mongo for drako bot"
+        - "How do I setup mongo for Dragon Bot"
       MatchPercent: 0.95
       Type: "TEXT"
       Response: "Please refer to this guide for setting up MongoDB: https://docs.drakodevelopment.net/misc/mongodb-setup"
@@ -399,7 +399,7 @@ ArchiveDesign:
       - "{userTag}, your ticket has been closed."
       - "Please either delete your ticket or reopen it if you still need support."
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Color: "#1769FF"
     Image: ""
@@ -510,7 +510,7 @@ Alert:
       - "{user}, your ticket will be closed {time}."
       - "Please respond for your ticket for it to remain open!"
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
       Text: ""
@@ -533,10 +533,10 @@ TicketClosureDM:
       - " "
       - "We value your feedback! Please leave us a review below."
     Footer:
-      Text: "Drako Development | Ticket System"
+      Text: "Dragon Bot | Ticket System"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Author:
-      Text: "Drako Support"
+      Text: "Dragon Support"
       Icon: "https://i.imgur.com/w5XxKpc.png"
     Color: "#1769FF"
     Image: "https://images-ext-1.discordapp.net/external/OllWGq5ta58LX6KoA8yEVTMrI9L4BJ0iE_T0pE4TZvw/https/i.imgur.com/LbjDuZ8.png?format=webp&quality=lossless&width=1618&height=403"
@@ -568,7 +568,7 @@ Logs:
         - "**Review**"
         - "> **Rating:** {rating}" # Will say No Rating Yet if it hasn't been reviewed
       Footer:
-        Text: "Drako Development | Ticket System"
+        Text: "Dragon Bot | Ticket System"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Author:
         Text: "Ticket System"
@@ -726,9 +726,9 @@ AutoKick:
      Title: "⚠️ Verification Failure ⚠️"
      Description: 
        - "🚫 **Notice:** You failed to verify within the given amount of time."
-       - "Please rejoin and verify to remain in our server. discord.gg/drakobot"
+       - "Please rejoin and verify to remain in our server. discord.gg/DragonBot"
      Color: "#1769FF"
-     Footer: "Automatic Kick | DrakoBot"
+     Footer: "Automatic Kick | DragonBot"
 
 
 # Alt Prevention System
@@ -789,7 +789,7 @@ BlacklistWords:
     - "regex:\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"  # Email regex
     - "regex:\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b" # IP Address regex
   WhitelistWords:
-    - "discord.gg/drakobot"
+    - "discord.gg/DragonBot"
   WhitelistChannels: 
     - "CHANNEL_ID"  # IDs of channels that should be exempted
   WhitelistCategories:
@@ -809,7 +809,7 @@ BlacklistWords:
         - "🚫 **Action:** Your message was deleted"
         - "**🕰️ Time:** {longtime}, {shorttime}"
       Color: "#1769FF"
-      Footer: "DrakoBot | {shorttime}"
+      Footer: "DragonBot | {shorttime}"
       Thumbnail: true
   LogsChannelID: "CHANNEL_ID"
   Embed:
@@ -820,7 +820,7 @@ BlacklistWords:
       - "🚫 **Consequence:** Message was removed"
       - "**🕰️ Timestamp:** {longtime}, {shorttime}"
     Footer:
-      Text: "DrakoBot | {guildName}"
+      Text: "DragonBot | {guildName}"
       Icon: "{guildIcon}"
     Author:
       Text: ""
@@ -857,7 +857,7 @@ AntiNuke:
               - "🚫 **Amount:** {threshold_amount}"
               - "**📅 Date:** {timestamp}"
             Color: "#1769FF"
-            Footer: "Anti Nuke | DrakoBot"
+            Footer: "Anti Nuke | DragonBot"
             Thumbnail: true
             LogsChannelID: "CHANNEL_ID" # Set to "" to disable
 
@@ -883,7 +883,7 @@ AntiNuke:
               - "🚫 **Amount:** {threshold_amount}"
               - "**📅 Date:** {timestamp}"
             Color: "#1769FF"
-            Footer: "Anti Nuke | DrakoBot"
+            Footer: "Anti Nuke | DragonBot"
             Thumbnail: true
             LogsChannelID: "CHANNEL_ID"
 
@@ -904,7 +904,7 @@ AntiHoist:
       - "🟥 **Old Display Name:** `{oldDisplayName}`"
       - "🟩 **New Display Name:** `{newDisplayName}`"
     Color: "#1769FF"
-    Footer: "Anti Hoist System | DrakoBot"
+    Footer: "Anti Hoist System | DragonBot"
     Thumbnail: true
 
 # Anti User Mass Mention
@@ -1186,7 +1186,7 @@ ReactionRoles:
         - " "
         - "*(( React with the corresponding emoji to get your roles! ))*"
       Footer:
-        Text: "Drako Bot | Reaction Role System"
+        Text: "Dragon Bot | Reaction Role System"
         Icon: "https://i.imgur.com/w5XxKpc.png"
       Author:
         Text: "Reaction Panel"
@@ -1230,7 +1230,7 @@ CustomCommands:
       embedAuthor: ""
       embedTitle: ""
       embedDescription: 
-      - "We are excited to have you here at Drako Development. Below you'll find important information to get you started."
+      - "We are excited to have you here at Dragon Bot. Below you'll find important information to get you started."
       embedFields:
       - name: "🔢 Server Members"
         value: "We're now **{memberCount} members** strong! Join the discussions and collaborate with other tech enthusiasts."
@@ -1241,7 +1241,7 @@ CustomCommands:
       - name: "🛠️ Support"
         value: "Need help? Reach out to us in `#support` or visit our [support page](https://docs.drakodevelopment.net/support)."
         inline: false
-      embedFooter: "We're glad you're here! | Drako Development {shorttime} {longTime}"
+      embedFooter: "We're glad you're here! | Dragon Bot {shorttime} {longTime}"
       imageUrl: ""
       thumbnailUrl: ""
       authorIconUrl: ""
@@ -1281,7 +1281,7 @@ SuggestionSettings:
     1: # Only works if you are using UseQuestionModal true
       ID: "product" # {modal_product}
       Question: "What product is your suggestion for?"
-      Placeholder: "Drako Bot, Drako Tickets, Discord"
+      Placeholder: "Dragon Bot, Dragon Tickets, Discord"
       Style: "Short" # Short + Paragraph
       Required: true
       maxLength: 1000
@@ -1390,7 +1390,7 @@ MusicCommand:
         Text: "{platform}"
         Icon: "{platformEmoji}"
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
 
@@ -1411,7 +1411,7 @@ MusicCommand:
         Text: "{platform}"
         Icon: "{platformEmoji}"
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
  
@@ -1432,7 +1432,7 @@ MusicCommand:
         Text: "{platform}"
         Icon: "{platformEmoji}"
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
       
@@ -1456,7 +1456,7 @@ MusicCommand:
         Text: "{platform}"
         Icon: "{platformEmoji}"
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
 
@@ -1516,7 +1516,7 @@ NowPlaying:
         Text: ""
         Icon: ""
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
       Buttons:
@@ -1551,7 +1551,7 @@ NowPlaying:
         Disabled:
          Style: "Secondary"
       Footer:
-        Text: "Drako Bot - Music"
+        Text: "Dragon Bot - Music"
         Icon: "https://i.imgur.com/csAsSqY.png"
       Color: "#1769FF"
       
@@ -1590,7 +1590,7 @@ Streamers:
         - "**Viewers**" 
         - "{viewerCount}"
       Image: "{streamThumbnail}"
-      Footer: "Twitch Alerts | Drako Bot"
+      Footer: "Twitch Alerts | Dragon Bot"
       FooterIcon: "https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtNTMzLW5lb24tMDE3LnBuZw.png"
       Color: "#1769FF"
       Thumbnail: "{streamGameIcon}"
