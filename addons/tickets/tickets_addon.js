@@ -81,21 +81,71 @@ async function handleTicketInteraction(interaction) {
   }
 }
 
-module.exports.run = async (client) => {
-  try {
-    await db.connect();
-    const dbType = config.Database?.Type || 'sqlite';
-    console.log(colors.green(`[TICKETS ADDON] Database connected (${dbType}).`));
-  } catch (err) {
-    console.error(colors.red('[TICKETS ADDON] Database connection failed:'), err);
-    return;
+function isTicketInteraction(interaction) {
+  if (interaction.isButton()) {
+    const id = interaction.customId;
+    return id.startsWith('ticket_open:') || TICKET_BUTTON_IDS.has(id);
   }
+  if (interaction.isStringSelectMenu()) {
+    return interaction.customId === 'ticket_select';
+  }
+  if (interaction.isModalSubmit()) {
+    return interaction.customId.startsWith('ticket_modal:') || interaction.customId === 'ticket_close_modal';
+  }
+  return false;
+}
+
+module.exports.run = async (client) => {
+  let dbReady = false;
+  let lastDbError = null;
+  let connectPromise = null;
+
+  const ensureDbConnected = () => {
+    if (dbReady && (!db.conn || db.conn.readyState === 1)) {
+      return Promise.resolve(true);
+    }
+    if (!connectPromise) {
+      connectPromise = (async () => {
+        try {
+          await db.connect();
+          dbReady = true;
+          lastDbError = null;
+          const dbType = config.Database?.Type || 'sqlite';
+          console.log(colors.green(`[TICKETS ADDON] Database connected (${dbType}).`));
+          return true;
+        } catch (err) {
+          dbReady = false;
+          lastDbError = err;
+          console.error(colors.red('[TICKETS ADDON] Database connection failed:'), err);
+          return false;
+        } finally {
+          connectPromise = null;
+        }
+      })();
+    }
+    return connectPromise;
+  };
+
+  await ensureDbConnected();
 
   client.on('interactionCreate', async (interaction) => {
+    if (!isTicketInteraction(interaction)) return;
+
+    if (!dbReady || (db.conn && db.conn.readyState !== 1)) {
+      const reason = lastDbError?.message || 'database disconnected';
+      console.error(colors.red(`[TICKETS ADDON] Ticket interaction "${interaction.customId}" failed: ${reason}`));
+      ensureDbConnected().catch(() => {});
+      const errMsg = 'Tickets are temporarily unavailable because the Tickets database is not connected. Please ask an admin to check the bot console.';
+      if (!interaction.replied && !interaction.deferred) {
+        await interaction.reply({ content: errMsg, ephemeral: true }).catch(() => {});
+      }
+      return;
+    }
+
     try {
       await handleTicketInteraction(interaction);
     } catch (err) {
-      console.error('[TICKETS ADDON] interactionCreate error:', err);
+      console.error(colors.red(`[TICKETS ADDON] interactionCreate error (${interaction.customId}):`), err);
       const replyPayload = { content: 'An unexpected error occurred while processing that ticket action.', ephemeral: true };
       if (interaction.replied || interaction.deferred) {
         await interaction.followUp(replyPayload).catch(() => {});

@@ -73,7 +73,11 @@ class MongoAdapter {
       throw new Error('MongoDB connection URI is missing in addons/tickets/config.yml.');
     }
 
-    this.conn = mongoose.createConnection(this.uri);
+    this.conn = mongoose.createConnection(this.uri, {
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
+      socketTimeoutMS: 15000,
+    });
     await this.conn.asPromise();
     this.ownsConnection = true;
     this.bindModels(this.conn);

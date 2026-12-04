@@ -84,35 +84,47 @@ function buildChannelTopic(user, categoryName, priority) {
     .replace(/\{priority\}/g, priority);
 }
 
+async function checkUserCanOpenTicket(interaction) {
+  const maxTickets = config.TicketSettings?.MaxTicketsPerUser || 2;
+  const [blacklisted, openCount] = await Promise.all([
+    isBlacklisted(interaction.guild.id, interaction.member),
+    db.countTickets({
+      guildId: interaction.guild.id,
+      userId: interaction.user.id,
+      status: 'open',
+    }),
+  ]);
+
+  if (blacklisted) {
+    return `You are blacklisted from opening tickets. Reason: **${blacklisted.reason}**`;
+  }
+  if (openCount >= maxTickets) {
+    return `You already have **${openCount}/${maxTickets}** open tickets. Please close an existing ticket first.`;
+  }
+  return null;
+}
+
 async function openTicketFlow(interaction, categoryKey) {
   const category = config.Categories?.[categoryKey];
   if (!category) {
     return interaction.reply({ content: 'This ticket category is no longer configured.', ephemeral: true });
   }
 
-  const blacklisted = await isBlacklisted(interaction.guild.id, interaction.member);
-  if (blacklisted) {
-    return interaction.reply({
-      content: `You are blacklisted from opening tickets. Reason: **${blacklisted.reason}**`,
-      ephemeral: true,
-    });
-  }
-
-  const maxTickets = config.TicketSettings?.MaxTicketsPerUser || 2;
-  const openCount = await db.countTickets({
-    guildId: interaction.guild.id,
-    userId: interaction.user.id,
-    status: 'open',
-  });
-  if (openCount >= maxTickets) {
-    return interaction.reply({
-      content: `You already have **${openCount}/${maxTickets}** open tickets. Please close an existing ticket first.`,
-      ephemeral: true,
-    });
-  }
-
   const questions = Array.isArray(category.Questions) ? category.Questions.slice(0, 5) : [];
   if (questions.length > 0) {
+    // Discord enforces a strict 3s deadline for showModal; cap pre-modal DB checks at 1.4s
+    // and enforce authoritatively after deferReply in handleModalCreate.
+    const denialMessage = await Promise.race([
+      checkUserCanOpenTicket(interaction).catch((err) => {
+        console.error('[TICKETS ADDON] Pre-modal ticket check failed:', err?.message || err);
+        return null;
+      }),
+      new Promise((resolve) => setTimeout(() => resolve(null), 1400)),
+    ]);
+    if (denialMessage) {
+      return interaction.reply({ content: denialMessage, ephemeral: true });
+    }
+
     const modal = new ModalBuilder()
       .setCustomId(`ticket_modal:${categoryKey}`)
       .setTitle(category.Name.slice(0, 45));
@@ -135,6 +147,10 @@ async function openTicketFlow(interaction, categoryKey) {
   }
 
   await interaction.deferReply({ ephemeral: true });
+  const denialMessage = await checkUserCanOpenTicket(interaction);
+  if (denialMessage) {
+    return interaction.editReply({ content: denialMessage });
+  }
   return createTicket(interaction, categoryKey, []);
 }
 
@@ -145,6 +161,11 @@ async function handleModalCreate(interaction, categoryKey) {
   }
 
   await interaction.deferReply({ ephemeral: true });
+
+  const denialMessage = await checkUserCanOpenTicket(interaction);
+  if (denialMessage) {
+    return interaction.editReply({ content: denialMessage });
+  }
   const questions = Array.isArray(category.Questions) ? category.Questions.slice(0, 5) : [];
   const answers = questions.map((q) => ({
     question: q.Label,
