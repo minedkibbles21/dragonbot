@@ -90,7 +90,15 @@ module.exports = !enabled
           }
         }
 
-        await targetChannel.send({ embeds: [embed], components });
-        return interaction.reply({ content: `Ticket panel **${panelKey}** sent to <#${targetChannel.id}>.`, ephemeral: true });
+        await interaction.deferReply({ ephemeral: true });
+        try {
+          await targetChannel.send({ embeds: [embed], components });
+          return interaction.editReply({ content: `Ticket panel **${panelKey}** sent to <#${targetChannel.id}>.` });
+        } catch (err) {
+          console.error('[TICKETS ADDON] /panel send error:', err);
+          return interaction.editReply({
+            content: `Failed to send panel to <#${targetChannel.id}>: ${err.message || 'Check bot channel permissions (View Channel, Send Messages, Embed Links).'}`
+          });
+        }
       },
     };
