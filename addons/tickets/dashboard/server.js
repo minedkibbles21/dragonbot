@@ -252,8 +252,8 @@ function startDashboard(client) {
   });
 
   const port = dashCfg.Port || 3001;
-  return app.listen(port, () => {
-    console.log(colors.cyan(`[DASHBOARD] Listening on http://localhost:${port}`));
+  return app.listen(port, '0.0.0.0', () => {
+    console.log(colors.cyan(`[DASHBOARD] Listening on 0.0.0.0:${port} (${dashCfg.BaseURL || `http://localhost:${port}`})`));
   });
 }
 
