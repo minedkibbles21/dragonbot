@@ -1,5 +1,7 @@
 // Adaptive site navigation & progressive form validation
 (() => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
   // Conditionally load popover polyfill only if unsupported
   if (typeof HTMLElement !== 'undefined' && !Object.hasOwn(HTMLElement.prototype, 'popover')) {
     import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});

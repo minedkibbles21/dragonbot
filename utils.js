@@ -1739,23 +1739,25 @@ const messageDeletions = new Map();
       client.on(_0x59b8e8, _0x438572.bind(null, client));
     });
   });
-  fs.readdir("./events/Music/", async (_0xa14ea2, _0x44810d) => {
-    if (_0xa14ea2) {
-      return console.error;
-    }
-    _0x44810d.forEach(_0x1efdff => {
-      if (!_0x1efdff.endsWith(".js")) {
-        return;
+  if (config.MusicCommand && config.MusicCommand.Enabled && commandConfig && commandConfig.music !== false) {
+    fs.readdir("./events/Music/", async (_0xa14ea2, _0x44810d) => {
+      if (_0xa14ea2) {
+        return console.error;
       }
-      const _0x311cc8 = require("./events/Music/" + _0x1efdff);
-      let _0x3be667 = _0x1efdff.split(".")[0];
-      if (typeof _0x311cc8 !== "function") {
-        console.error("[ERROR] Event file '" + _0x1efdff + "' does not export a function. Skipping...");
-        return;
-      }
-      client.on(_0x3be667, _0x311cc8.bind(null, client));
+      _0x44810d.forEach(_0x1efdff => {
+        if (!_0x1efdff.endsWith(".js")) {
+          return;
+        }
+        const _0x311cc8 = require("./events/Music/" + _0x1efdff);
+        let _0x3be667 = _0x1efdff.split(".")[0];
+        if (typeof _0x311cc8 !== "function") {
+          console.error("[ERROR] Event file '" + _0x1efdff + "' does not export a function. Skipping...");
+          return;
+        }
+        client.on(_0x3be667, _0x311cc8.bind(null, client));
+      });
     });
-  });
+  }
   client.login(config.BotToken).catch(_0xf86280 => {
     if (_0xf86280.message.includes("Used disallowed intents")) {
       console.log("[31m%s[0m", "Used disallowed intents (READ HOW TO FIX): \n\nYou did not enable Privileged Gateway Intents in the Discord Developer Portal!\nTo fix this, you have to enable all the privileged gateway intents in your discord developer portal, you can do this by opening the discord developer portal, go to your application, click on bot on the left side, scroll down and enable Presence Intent, Server Members Intent, and Message Content Intent");
